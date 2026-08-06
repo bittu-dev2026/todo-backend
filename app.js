@@ -1,14 +1,21 @@
-const express=require("express");
+const express = require("express");
 const cors = require("cors");
-const todoRoutes=require("./routes/todoRoutes");
-const app=express();
-// Enable CORS
+const todoRoutes = require("./routes/todoRoutes");
+
+const app = express();
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL
+    origin: [
+      "http://localhost:5173",
+      "https://todo-frontend-uipn.vercel.app"
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
   })
 );
 
 app.use(express.json());
-app.use("/todos",todoRoutes);
-module.exports=app;
+app.use("/todos", todoRoutes);
+
+module.exports = app;
